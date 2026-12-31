@@ -1,0 +1,34 @@
+name: Build Game Center IPA
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos & SDK
+        run: |
+          brew install ldid
+          git clone --recursive https://github.comtheos/theos.git ~/theos
+          curl -L https://github.comtheos/sdks/archive/refs/heads/master.zip -o sdks.zip
+          unzip -q sdks.zip
+          cp -r sdks-master/iPhoneOS14.5.sdk ~/theos/sdks/
+
+      - name: Compile & Package IPA
+        env:
+          THEOS: /Users/runner/theos
+        run: |
+          make
+          mkdir -p Payload
+          cp -r .theos/obj/debug/GameCenter.app Payload/
+          zip -r GameCenter-iOS12.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameCenter-iOS12-IPA
+          path: GameCenter-iOS12.ipa
