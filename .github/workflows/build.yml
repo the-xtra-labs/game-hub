@@ -1,4 +1,4 @@
-﻿name: Build Game Center iOS 12 IPA
+﻿name: Build Game Hub iOS 12 IPA
 on:
   push:
   workflow_dispatch:
@@ -12,7 +12,7 @@ jobs:
       - name: Install Theos
         run: |
           brew install ldid
-          git clone --recursive https://github.com ~/theos
+          git clone --recursive https://github.com/theos/theos.git ~/theos
 
       - name: Compile & Package IPA
         env:
@@ -20,11 +20,11 @@ jobs:
         run: |
           make
           mkdir -p Payload
-          cp -r .theos/obj/debug/GameCenter.app Payload/
-          zip -r GameCenter-iOS12.ipa Payload
+          cp -r .theos/obj/debug/GameHub.app Payload/
+          zip -r GameHub-iOS12.ipa Payload
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GameCenter-iOS12-IPA
-          path: GameCenter-iOS12.ipa
+          name: GameHub-iOS12-IPA
+          path: GameHub-iOS12.ipa

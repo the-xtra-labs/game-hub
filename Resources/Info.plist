@@ -5,15 +5,15 @@
 <key>CFBundleDevelopmentRegion</key>
 <string>en</string>
 <key>CFBundleDisplayName</key>
-<string>Game Center</string>
+<string>Game Hub</string>
 <key>CFBundleExecutable</key>
 <string>GameCenter</string>
 <key>CFBundleIdentifier</key>
-<string>com.apple.gamecenter</string>
+<string>com.xtralabs.gamehub</string>
 <key>CFBundleInfoDictionaryVersion</key>
 <string>6.0</string>
 <key>CFBundleName</key>
-<string>Game Center</string>
+<string>Game Hub</string>
 <key>CFBundlePackageType</key>
 <string>APPL</string>
 <key>CFBundleShortVersionString</key>

@@ -3,7 +3,7 @@ ARCHS := arm64
 
 include $(THEOS)/makefiles/common.mk
 
-APPLICATION_NAME = GameCenter
+APPLICATION_NAME = GameHub
 GameCenter_FILES = main.m
 GameCenter_FRAMEWORKS = UIKit Foundation GameKit
 GameCenter_CODESIGN_FLAGS = -Sentitlements.plist
