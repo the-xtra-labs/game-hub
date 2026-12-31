@@ -1,0 +1,8 @@
+﻿Package: com.xtralabs.gamehub
+Name: Game Hub
+Version: 0.3.3
+Architecture: iphoneos-arm
+Description: Classic green-felt Game Hub & GameKit launcher
+Maintainer: The Xtra Labs
+Author: The Xtra Labs
+Section: Games

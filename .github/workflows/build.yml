@@ -7,19 +7,22 @@ jobs:
       - uses: actions/checkout@v5
       - name: Install Theos
         run: |
-          brew install ldid
+          brew install ldid dpkg
           git clone --recursive https://github.com/theos/theos.git ~/theos
-      - name: Compile & Package IPA
+      - name: Compile & Package IPA and DEB
         env:
           THEOS: /Users/runner/theos
         run: |
-          make
+          make package
+          cp packages/*.deb GameHub-v0.3.3.deb
           mkdir -p Payload
           cp -r .theos/obj/debug/GameHub.app Payload/
-          codesign --force --sign - --digest-algorithm=sha1,sha256 --entitlements entitlements.plist Payload/GameHub.app
-          zip -r GameHub-v0.3.2.ipa Payload
-      - name: Upload IPA Artifact
+          ldid -Sentitlements.plist Payload/GameHub.app/GameHub
+          zip -r GameHub-v0.3.3.ipa Payload
+      - name: Upload Artifacts
         uses: actions/upload-artifact@v5
         with:
-          name: GameHub-v0.3.2
-          path: GameHub-v0.3.2.ipa
+          name: GameHub-v0.3.3
+          path: |
+            GameHub-v0.3.3.ipa
+            GameHub-v0.3.3.deb
