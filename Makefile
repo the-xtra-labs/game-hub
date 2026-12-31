@@ -4,8 +4,9 @@ ARCHS := arm64
 include $(THEOS)/makefiles/common.mk
 
 APPLICATION_NAME = GameHub
+
 GameHub_FILES = main.m
 GameHub_FRAMEWORKS = UIKit Foundation GameKit
-GameHub_CODESIGN_FLAGS = -Sentitlements.plist
+GameHub_CODESIGN_FLAGS = -S
 
 include $(THEOS_MAKE_PATH)/application.mk
