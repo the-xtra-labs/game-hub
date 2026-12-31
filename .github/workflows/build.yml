@@ -1,19 +1,14 @@
-name: Build Game Hub iOS 12 IPA
-on:
-  push:
-  workflow_dispatch:
-
+﻿name: Build Game Hub iOS 12 IPA
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
-
       - name: Install Theos
         run: |
           brew install ldid
           git clone --recursive https://github.com/theos/theos.git ~/theos
-
       - name: Compile & Package IPA
         env:
           THEOS: /Users/runner/theos
@@ -21,9 +16,8 @@ jobs:
           make
           mkdir -p Payload
           cp -r .theos/obj/debug/GameHub.app Payload/
-          ldid -S Payload/GameHub.app/GameHub
+          ldid -Sentitlements.plist Payload/GameHub.app
           zip -r GameHub-v0.3.ipa Payload
-
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v5
         with:
