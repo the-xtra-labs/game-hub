@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install Theos
         run: |
@@ -22,10 +22,10 @@ jobs:
           mkdir -p Payload
           cp -r .theos/obj/debug/GameHub.app Payload/
           ldid -S Payload/GameHub.app/GameHub
-          zip -r GameHub-iOS12.ipa Payload
+          zip -r GameHub-v0.3.ipa Payload
 
       - name: Upload IPA Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
-          name: GameHub-iOS12-IPA
-          path: GameHub-iOS12.ipa
+          name: GameHub-v0.3
+          path: GameHub-v0.3.ipa
