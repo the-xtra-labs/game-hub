@@ -1,5 +1,4 @@
-name: Build Game Center IPA
-
+﻿name: Build Game Center iOS 12 IPA
 on:
   push:
   workflow_dispatch:
@@ -10,13 +9,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Theos & SDK
+      - name: Install Theos
         run: |
           brew install ldid
-          git clone --recursive https://github.com/theos/theos.git ~/theos
-          curl -L https://github.com/theos/sdks/archive/refs/heads/master.zip -o sdks.zip
-          unzip -q sdks.zip
-          cp -r sdks-master/iPhoneOS14.5.sdk ~/theos/sdks/
+          git clone --recursive https://github.com ~/theos
 
       - name: Compile & Package IPA
         env:
