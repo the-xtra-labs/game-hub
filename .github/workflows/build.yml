@@ -1,4 +1,4 @@
-﻿name: Build Game Hub iOS 12 IPA
+﻿name: Build Game Hub iOS 10+ IPA
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -16,10 +16,10 @@ jobs:
           make
           mkdir -p Payload
           cp -r .theos/obj/debug/GameHub.app Payload/
-          ldid -Sentitlements.plist Payload/GameHub.app
-          zip -r GameHub-v0.3.ipa Payload
+          codesign --force --sign - --entitlements entitlements.plist Payload/GameHub.app
+          zip -r GameHub-v0.3.1.ipa Payload
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v5
         with:
-          name: GameHub-v0.3
-          path: GameHub-v0.3.ipa
+          name: GameHub-v0.3.1
+          path: GameHub-v0.3.1.ipa
