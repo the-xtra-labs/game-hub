@@ -13,8 +13,8 @@ jobs:
       - name: Install Theos & SDK
         run: |
           brew install ldid
-          git clone --recursive https://github.comtheos/theos.git ~/theos
-          curl -L https://github.comtheos/sdks/archive/refs/heads/master.zip -o sdks.zip
+          git clone --recursive https://github.com/theos/theos.git ~/theos
+          curl -L https://github.com/theos/sdks/archive/refs/heads/master.zip -o sdks.zip
           unzip -q sdks.zip
           cp -r sdks-master/iPhoneOS14.5.sdk ~/theos/sdks/
 
