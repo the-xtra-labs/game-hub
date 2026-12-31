@@ -1,4 +1,4 @@
-﻿name: Build Game Hub iOS 10+ IPA & DEB
+﻿name: Build Game Hub iOS 10+ IPA
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -7,22 +7,19 @@ jobs:
       - uses: actions/checkout@v5
       - name: Install Theos
         run: |
-          brew install ldid dpkg
+          brew install ldid
           git clone --recursive https://github.com/theos/theos.git ~/theos
-      - name: Compile & Package IPA and DEB
+      - name: Compile & Package Universal IPA
         env:
           THEOS: /Users/runner/theos
         run: |
-          make package
-          cp packages/*.deb GameHub-v0.3.3.deb
+          make
           mkdir -p Payload
           cp -r .theos/obj/debug/GameHub.app Payload/
           ldid -Sentitlements.plist Payload/GameHub.app/GameHub
           zip -r GameHub-v0.3.3.ipa Payload
-      - name: Upload Artifacts
+      - name: Upload IPA Artifact
         uses: actions/upload-artifact@v5
         with:
           name: GameHub-v0.3.3
-          path: |
-            GameHub-v0.3.3.ipa
-            GameHub-v0.3.3.deb
+          path: GameHub-v0.3.3.ipa
