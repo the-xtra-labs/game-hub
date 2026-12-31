@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
 <plist version="1.0">
 <dict>
@@ -7,7 +7,7 @@
 <key>CFBundleDisplayName</key>
 <string>Game Hub</string>
 <key>CFBundleExecutable</key>
-<string>GameCenter</string>
+<string>GameHub</string>
 <key>CFBundleIdentifier</key>
 <string>com.xtralabs.gamehub</string>
 <key>CFBundleInfoDictionaryVersion</key>
